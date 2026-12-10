@@ -10,6 +10,10 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: unzip noslow-addon*.zip
+      - run: |
+          f=noslow-addon/src/main/resources/fabric.mod.json
+          jq '.authors = ["mc1h"]' "$f" > fixed.json
+          mv fixed.json "$f"
       - run: bash gradlew build --no-daemon
         working-directory: noslow-addon
       - uses: actions/upload-artifact@v4
